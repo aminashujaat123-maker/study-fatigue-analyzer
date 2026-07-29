@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <title>Monitoring</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/monitoring.css') }}"
+    />
+
+    <style>
+      .notification-popup {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        max-width: 320px;
+        padding: 16px 20px;
+        border-radius: 10px;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 14px;
+        color: white;
+        background: #1e293b;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+        transition: 0.3s;
+        z-index: 999;
+      }
+
+      .notification-popup.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .notification-popup.warning {
+        background: #b45309;
+      }
+
+      .notification-popup.info {
+        background: #1d4ed8;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="notification-popup" class="notification-popup"></div>
+
+    <div class="container">
+      <h1>Study Fatigue Monitoring</h1>
+
+      <div class="camera-box">
+        <img src="{{ url_for('main.video_feed') }}" alt="Camera Feed" />
+      </div>
+
+      <div class="status">
+        <h2>Status</h2>
+
+        <p id="status-text">Camera Ready...</p>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          display: flex;
+          justify-content: center;
+          gap: 20px;
+        "
+      >
+        <a
+          href="{{ url_for('main.dashboard') }}"
+          style="
+            padding: 12px 25px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+          "
+        >
+          Dashboard
+        </a>
+
+        <a
+          href="{{ url_for('main.stop_monitoring') }}"
+          style="
+            padding: 12px 25px;
+            background: #e74c3c;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+          "
+        >
+          Stop Monitoring
+        </a>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/monitoring-alerts.js') }}"></script>
+  </body>
+</html>

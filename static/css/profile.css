@@ -1,0 +1,170 @@
+/* =====================================
+   Profile Container
+===================================== */
+
+.profile-container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 40px auto;
+}
+
+/* =====================================
+   Section Title
+===================================== */
+
+.section-title {
+  margin: 35px 0 20px;
+  font-size: 22px;
+  font-weight: 600;
+  color: white;
+}
+
+/* =====================================
+   Profile Header (User Info)
+===================================== */
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.avatar {
+  width: 90px;
+  height: 90px;
+  min-width: 90px;
+  border-radius: 50%;
+  background: #34406f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+}
+
+.profile-header-info h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.profile-header-info p {
+  font-size: 15px;
+  color: #ddd;
+  margin: 4px 0;
+}
+
+/* =====================================
+   Stats Grid
+===================================== */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+}
+
+/* =====================================
+   AI Performance Summary
+===================================== */
+
+.ai-summary {
+  margin-top: 35px;
+  text-align: center;
+}
+
+.ai-summary h2 {
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+.performance-label {
+  font-size: 32px;
+  color: #4caf50;
+  margin-bottom: 15px;
+}
+
+.ai-summary p {
+  font-size: 16px;
+  color: #ddd;
+  margin: 6px 0;
+}
+
+.performance-note {
+  margin-top: 12px;
+  color: #cbd5e1;
+  font-style: italic;
+}
+
+/* =====================================
+   Recent Activity List
+===================================== */
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.activity-item {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.activity-date {
+  font-weight: 600;
+  color: #4caf50;
+}
+
+/* =====================================
+   Achievement Badges
+===================================== */
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+}
+
+.badge-card {
+  background: #34406f;
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.badge-card:hover {
+  transform: translateY(-5px);
+}
+
+.badge-icon {
+  display: block;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.badge-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #ddd;
+}
+
+/* =====================================
+   Disabled Action Links
+===================================== */
+
+.disabled-link {
+  flex: 1;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.04);
+  color: #888;
+  padding: 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: not-allowed;
+}

@@ -1,0 +1,221 @@
+/* =====================================
+   Settings Container
+===================================== */
+
+.settings-container {
+  width: 90%;
+  max-width: 700px;
+  margin: 40px auto;
+}
+
+.page-title {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 30px;
+}
+
+/* =====================================
+   Flash Messages
+===================================== */
+
+.flash-messages {
+  margin-bottom: 20px;
+}
+
+.flash {
+  padding: 14px 18px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.flash-success {
+  background: rgba(76, 175, 80, 0.2);
+  border: 1px solid #4caf50;
+  color: #a7f3d0;
+}
+
+.flash-danger {
+  background: rgba(255, 77, 77, 0.2);
+  border: 1px solid #ff4d4d;
+  color: #fecaca;
+}
+
+.flash-warning {
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px solid #f59e0b;
+  color: #fde68a;
+}
+
+/* =====================================
+   Settings Form
+===================================== */
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+.form-group input {
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+  font-size: 15px;
+  font-family: "Poppins", sans-serif;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #4caf50;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin: 10px 0;
+}
+
+.section-hint {
+  font-size: 13px;
+  color: #aaa;
+  margin-bottom: 5px;
+}
+
+.save-btn {
+  border: none;
+  cursor: pointer;
+  margin-top: 10px;
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+}
+
+/* =====================================
+   Notifications
+===================================== */
+
+.notif-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.notif-row:last-child {
+  border-bottom: none;
+}
+
+.notif-row label {
+  font-size: 15px;
+  color: #e2e8f0;
+}
+
+.notif-checkbox {
+  width: 20px;
+  height: 20px;
+  accent-color: #4caf50;
+  cursor: pointer;
+}
+
+.notif-select {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.notif-select option {
+  background: #1e293b;
+  color: white;
+}
+
+/* =====================================
+   About Card
+===================================== */
+
+.about-card {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.about-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #4caf50;
+  margin-bottom: 8px;
+}
+
+.about-card p {
+  font-size: 15px;
+  color: #ddd;
+  margin: 4px 0;
+}
+
+/* =====================================
+   Data Management
+===================================== */
+
+.data-management-card {
+  margin-top: 30px;
+}
+
+.data-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.data-actions form {
+  margin: 0;
+}
+
+.btn-outline {
+  display: inline-block;
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: white;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: "Poppins", sans-serif;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-danger {
+  border-color: rgba(255, 77, 77, 0.4);
+  color: #ff8080;
+}
+
+.btn-danger:hover {
+  background: rgba(255, 77, 77, 0.12);
+}

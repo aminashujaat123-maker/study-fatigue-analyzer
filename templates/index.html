@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Study Fatigue Analyzer</title>
+
+    <!-- CSS -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- ================= NAVBAR ================= -->
+
+    <header>
+      <nav class="navbar">
+        <div class="logo">
+          <i class="fa-solid fa-brain"></i>
+          <span>Study Fatigue Analyzer</span>
+        </div>
+
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+
+          <li><a href="#features">Features</a></li>
+
+          <li><a href="#about">About</a></li>
+
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-buttons">
+          <a href="/login" class="login-btn">Login</a>
+
+          <a href="/signup" class="signup-btn">Sign Up</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1>Understand Your Study Fatigue</h1>
+
+        <p>
+          Analyze your study habits, identify fatigue levels, and receive smart
+          recommendations to improve focus, productivity, and academic
+          performance.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="/signup" class="primary-btn"> Get Started </a>
+
+          <a href="#features" class="secondary-btn"> Learn More </a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <i class="fa-solid fa-laptop-code hero-icon"></i>
+      </div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+
+    <section class="stats">
+      <div class="stat-card">
+        <h2>1200+</h2>
+
+        <p>Students</p>
+      </div>
+
+      <div class="stat-card">
+        <h2>95%</h2>
+
+        <p>Accuracy</p>
+      </div>
+
+      <div class="stat-card">
+        <h2>24/7</h2>
+
+        <p>Support</p>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+
+    <section class="features" id="features">
+      <h2>Why Choose Us?</h2>
+
+      <div class="feature-container">
+        <div class="feature-card">
+          <i class="fa-solid fa-chart-line"></i>
+
+          <h3>Smart Analysis</h3>
+
+          <p>Analyze study fatigue using intelligent algorithms.</p>
+        </div>
+
+        <div class="feature-card">
+          <i class="fa-solid fa-book-open"></i>
+
+          <h3>Study Tracking</h3>
+
+          <p>Monitor your study routine and improve consistency.</p>
+        </div>
+
+        <div class="feature-card">
+          <i class="fa-solid fa-lightbulb"></i>
+
+          <h3>Personalized Suggestions</h3>
+
+          <p>Receive recommendations based on your fatigue level.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+
+    <section class="about" id="about">
+      <h2>About Study Fatigue Analyzer</h2>
+
+      <p>
+        Study Fatigue Analyzer is a smart academic support system that helps
+        students identify fatigue levels using study behavior analysis. It
+        provides meaningful insights and personalized recommendations to improve
+        productivity, concentration, and learning efficiency.
+      </p>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+
+    <section class="contact" id="contact">
+      <h2>Contact Us</h2>
+
+      <form>
+        <input type="text" placeholder="Your Name" />
+
+        <input type="email" placeholder="Your Email" />
+
+        <textarea rows="5" placeholder="Your Message"></textarea>
+
+        <button>Send Message</button>
+      </form>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+      <p>© 2026 Study Fatigue Analyzer | All Rights Reserved</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>

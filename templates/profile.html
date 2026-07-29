@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile | Study Fatigue Analyzer</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/dashboard.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/profile.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/theme.css') }}"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <script>
+      if (localStorage.getItem("theme") === "light") {
+        document.body.classList.add("light-mode");
+      }
+    </script>
+
+    <header class="navbar">
+      <div class="logo">🎓 Study Fatigue Analyzer</div>
+
+      <div style="display: flex; align-items: center">
+        <button id="theme-toggle" class="theme-toggle-btn">🌙 Dark</button>
+
+        <a href="{{ url_for('auth.logout') }}" class="logout-btn"> Logout </a>
+      </div>
+    </header>
+
+    <div class="profile-container">
+      <!-- ========================================= -->
+      <!-- User Information -->
+      <!-- ========================================= -->
+
+      <div class="card profile-header">
+        <div class="avatar">👤</div>
+
+        <div class="profile-header-info">
+          <h1>{{ current_user.full_name }}</h1>
+          <p>📧 {{ current_user.email }}</p>
+          <p>🗓 Member since {{ account_created }}</p>
+          <p>🆔 User ID: {{ current_user.id }}</p>
+        </div>
+      </div>
+
+      <!-- ========================================= -->
+      <!-- Monitoring Statistics -->
+      <!-- ========================================= -->
+
+      <h2 class="section-title">Monitoring Statistics</h2>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Total Sessions</h3>
+          <span>{{ total_sessions }}</span>
+        </div>
+
+        <div class="stat-card">
+          <h3>Total Study Time</h3>
+          <span>{{ total_time_text }}</span>
+        </div>
+
+        <div class="stat-card">
+          <h3>Average Fatigue</h3>
+          <span>{{ avg_fatigue }}%</span>
+        </div>
+
+        <div class="stat-card">
+          <h3>Highest Fatigue</h3>
+          <span>{{ max_fatigue }}%</span>
+        </div>
+
+        <div class="stat-card">
+          <h3>Lowest Fatigue</h3>
+          <span>{{ min_fatigue }}%</span>
+        </div>
+
+        <div class="stat-card">
+          <h3>Total Blinks</h3>
+          <span>{{ total_blinks }}</span>
+        </div>
+
+        <div class="stat-card">
+          <h3>Total Yawns</h3>
+          <span>{{ total_yawns }}</span>
+        </div>
+      </div>
+
+      <!-- ========================================= -->
+      <!-- AI Performance Summary -->
+      <!-- ========================================= -->
+
+      <div class="card ai-summary">
+        <h2>AI Performance Summary</h2>
+
+        <h1 class="performance-label">{{ performance_label }}</h1>
+
+        <p>
+          Completed {{ total_sessions }} monitoring session{{ "s" if
+          total_sessions != 1 else "" }}
+        </p>
+        <p>Average Fatigue Score: {{ avg_fatigue }}%</p>
+        <p class="performance-note">{{ performance_note }}</p>
+      </div>
+
+      <!-- ========================================= -->
+      <!-- Recent Activity -->
+      <!-- ========================================= -->
+
+      <div class="recent">
+        <h2>Recent Activity</h2>
+
+        {% if recent_activity %}
+
+        <div class="activity-list">
+          {% for item in recent_activity %}
+
+          <div class="activity-item">
+            <span class="activity-date">{{ item.date }}</span>
+            <span class="activity-fatigue"
+              >Fatigue: {{ item.fatigue_score }}%</span
+            >
+            <span class="activity-duration">Duration: {{ item.duration }}</span>
+          </div>
+
+          {% endfor %}
+        </div>
+
+        {% else %}
+
+        <p>No study sessions yet.</p>
+
+        {% endif %}
+      </div>
+
+      <!-- ========================================= -->
+      <!-- Achievement Badges -->
+      <!-- ========================================= -->
+
+      <div class="recent">
+        <h2>Achievement Badges ⭐</h2>
+
+        {% if badges %}
+
+        <div class="badges-grid">
+          {% for badge in badges %}
+
+          <div class="badge-card">
+            <span class="badge-icon">{{ badge.icon }}</span>
+            <span class="badge-label">{{ badge.label }}</span>
+          </div>
+
+          {% endfor %}
+        </div>
+
+        {% else %}
+
+        <p>Complete monitoring sessions to unlock badges.</p>
+
+        {% endif %}
+      </div>
+
+      <!-- ========================================= -->
+      <!-- Profile Actions -->
+      <!-- ========================================= -->
+
+      <div class="menu">
+        <a href="{{ url_for('main.dashboard') }}"> 🏠 Dashboard </a>
+
+        <a href="{{ url_for('main.history') }}"> 📜 History </a>
+
+        <a href="{{ url_for('main.report') }}"> 📊 Report </a>
+
+        <a href="{{ url_for('main.settings') }}"> ✏ Edit Profile </a>
+
+        <a href="{{ url_for('main.settings') }}"> 🔒 Change Password </a>
+        
+        </span>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  </body>
+</html>

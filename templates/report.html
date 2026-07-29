@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Monitoring Report</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/report.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/report-theme.css') }}"
+    />
+  </head>
+
+  <body>
+    <script>
+      if (localStorage.getItem("theme") === "light") {
+        document.body.classList.add("light-mode");
+      }
+    </script>
+
+    <div class="container">
+      <div class="theme-toggle-bar">
+        <button id="theme-toggle" class="theme-toggle-btn">🌙 Dark</button>
+      </div>
+
+      <h1>Study Fatigue Report</h1>
+
+      {% if report %}
+      <div class="summary-grid">
+        <div class="summary-card">
+          <h3>Blinks</h3>
+
+          <h2>{{ report.blink_count }}</h2>
+        </div>
+
+        <div class="summary-card">
+          <h3>Yawns</h3>
+
+          <h2>{{ report.yawn_count }}</h2>
+        </div>
+
+        <div class="summary-card">
+          <h3>Fatigue Score</h3>
+
+          <h2>{{ report.fatigue_score }}%</h2>
+        </div>
+
+        <div class="summary-card">
+          <h3>Duration</h3>
+
+          <h2>{{ "%.1f"|format(report.duration) }}s</h2>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Overall Performance</h2>
+
+        <div class="overall-result">
+          <h1 data-color="{{ overall_color }}" id="overall-result-heading">
+            {{ overall_result }}
+          </h1>
+
+          <p>
+            AI has analyzed your latest monitoring session and generated the
+            result based on fatigue indicators.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Session Summary</h2>
+
+        <p><strong>Start Time:</strong> {{ start_time }}</p>
+
+        <p><strong>End Time:</strong> {{ end_time }}</p>
+
+        <p><strong>Duration:</strong> {{ duration_text }}</p>
+      </div>
+
+      <div class="card">
+        <h2>Eye Statistics</h2>
+
+        <p><strong>Blink Count:</strong> {{ report.blink_count }}</p>
+
+        <p><strong>Average EAR:</strong> {{ "%.3f"|format(report.avg_ear) }}</p>
+      </div>
+
+      <div class="card">
+        <h2>Mouth Statistics</h2>
+
+        <p><strong>Yawn Count:</strong> {{ report.yawn_count }}</p>
+
+        <p><strong>Average MAR:</strong> {{ "%.3f"|format(report.avg_mar) }}</p>
+      </div>
+
+      <div class="card">
+        <h2>Fatigue Analysis</h2>
+
+        <p><strong>Fatigue Score:</strong></p>
+
+        <div class="progress">
+          <div
+            class="progress-fill"
+            data-fatigue="{{ report.fatigue_score | int }}"
+          >
+            {{ report.fatigue_score }}%
+          </div>
+        </div>
+
+        <p>
+          <strong>Fatigue Level:</strong>
+
+          {% if report.fatigue_level == "LOW" %}
+
+          <span class="badge low"> {{ report.fatigue_level }} </span>
+
+          {% elif report.fatigue_level == "MEDIUM" %}
+
+          <span class="badge medium"> {{ report.fatigue_level }} </span>
+
+          {% else %}
+
+          <span class="badge high"> {{ report.fatigue_level }} </span>
+
+          {% endif %}
+        </p>
+
+        <p><strong>Recommendation:</strong></p>
+
+        <div class="recommendation">{{ report.recommendation }}</div>
+      </div>
+
+      <div class="card">
+        <h2>AI Insights</h2>
+
+        {% if insights %}
+
+        <ul class="insight-list">
+          {% for insight in insights %}
+
+          <li>{{ insight }}</li>
+
+          {% endfor %}
+        </ul>
+
+        {% else %}
+
+        <p>No insights available.</p>
+
+        {% endif %}
+      </div>
+
+      {% else %}
+
+      <div class="card">
+        <h2>No Report Available</h2>
+
+        <p>Please complete a monitoring session first.</p>
+      </div>
+
+      {% endif %}
+      <div class="card">
+        <h2>Report Information</h2>
+
+        <p>
+          <strong>Generated On:</strong>
+
+          {{ generated_time }}
+        </p>
+
+        <p>
+          <strong>Report Status:</strong>
+
+          Successfully Generated
+        </p>
+      </div>
+      <div class="report-actions">
+        <a href="{{ url_for('main.dashboard') }}" class="btn dashboard-btn">
+          ← Back to Dashboard
+        </a>
+
+        <a href="{{ url_for('main.monitoring') }}" class="btn monitoring-btn">
+          Start New Session →
+        </a>
+        <a
+          href="{{ url_for('main.download_report') }}"
+          class="btn download-btn"
+        >
+          ⬇ Download PDF
+        </a>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var fill = document.querySelector(".progress-fill");
+        if (fill) {
+          fill.style.width = fill.dataset.fatigue + "%";
+        }
+        var overallHeading = document.getElementById("overall-result-heading");
+        if (overallHeading) {
+          overallHeading.style.color = overallHeading.dataset.color;
+        }
+      });
+    </script>
+
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+/* =====================================
+   Theme Toggle Button (Bootstrap page)
+===================================== */
+
+.theme-toggle-btn {
+  margin-right: 10px;
+}
+
+/* =====================================
+   Dark Mode (Default)
+===================================== */
+
+body {
+  background: #0f172a !important;
+  color: #e2e8f0;
+  transition: 0.3s;
+}
+
+.table {
+  color: #e2e8f0;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+  background-color: rgba(255, 255, 255, 0.03);
+  color: #e2e8f0;
+}
+
+.table-hover > tbody > tr:hover > * {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+}
+
+.table-bordered,
+.table-bordered th,
+.table-bordered td {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.alert-info {
+  background-color: rgba(56, 189, 248, 0.15);
+  border-color: #38bdf8;
+  color: #e0f2fe;
+}
+
+/* =====================================
+   Light Mode (Original Bootstrap Look)
+===================================== */
+
+body.light-mode {
+  background: #f8f9fa !important;
+  color: #212529;
+}
+
+body.light-mode .table {
+  color: #212529;
+}
+
+body.light-mode .table-striped > tbody > tr:nth-of-type(odd) > * {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: #212529;
+}
+
+body.light-mode .table-hover > tbody > tr:hover > * {
+  background-color: rgba(0, 0, 0, 0.075);
+  color: #212529;
+}
+
+body.light-mode .table-bordered,
+body.light-mode .table-bordered th,
+body.light-mode .table-bordered td {
+  border-color: #dee2e6;
+}
+
+body.light-mode .alert-info {
+  background-color: #cff4fc;
+  border-color: #b6effb;
+  color: #055160;
+}
