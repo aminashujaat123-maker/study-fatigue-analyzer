@@ -72,26 +72,14 @@
         return res.json();
       })
       .then(function (data) {
-        var statusText = document.getElementById("status-text");
-
-        if (statusText) {
-          statusText.textContent =
-            "Fatigue: " +
-            data.fatigue_score +
-            "% | " +
-            "Level: " +
-            data.fatigue_level +
-            " | " +
-            "Blinks: " +
-            data.blink_count +
-            " | " +
-            "Yawns: " +
-            data.yawn_count;
-        }
+        updateStatsPanel(data);
 
         var prefs = getPrefs();
 
-        if (data.fatigue_level === "HIGH") {
+        if (
+          data.fatigue_level === "HIGH" ||
+          data.fatigue_level === "CRITICAL"
+        ) {
           var now = Date.now();
 
           if (now - lastAlertTime > ALERT_COOLDOWN_MS) {
@@ -113,6 +101,62 @@
       .catch(function (err) {
         console.log("Status fetch failed:", err);
       });
+  }
+
+  // =====================================
+  // Update Side Stats Panel
+  // =====================================
+
+  function updateStatsPanel(data) {
+    var banner = document.getElementById("calibration-banner");
+    var calibrationTime = document.getElementById("calibration-time");
+
+    if (banner) {
+      if (!data.calibration_finished) {
+        banner.style.display = "block";
+        if (calibrationTime) {
+          calibrationTime.textContent = data.remaining_time;
+        }
+      } else {
+        banner.style.display = "none";
+      }
+    }
+
+    setText("stat-ear", data.ear.toFixed(2));
+    setText("stat-mar", data.mar.toFixed(2));
+    setText("stat-blinks", data.blink_count);
+    setText("stat-yawns", data.yawn_count);
+    setText("stat-status", data.eye_status);
+    setText("stat-closed", data.closure_time.toFixed(1) + "s");
+    setText("stat-mouth", data.mouth_time.toFixed(1) + "s");
+    setText("stat-fatigue", data.fatigue_score + "%");
+    setText("stat-level", data.fatigue_level);
+    setText("stat-recommendation", data.recommendation);
+
+    var fatigueColor = "#4ade80";
+
+    if (data.fatigue_score >= 60) {
+      fatigueColor = "#f87171";
+    } else if (data.fatigue_score >= 30) {
+      fatigueColor = "#facc15";
+    }
+
+    setColor("stat-fatigue", fatigueColor);
+    setColor("stat-level", fatigueColor);
+  }
+
+  function setText(id, value) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.textContent = value;
+    }
+  }
+
+  function setColor(id, color) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.style.color = color;
+    }
   }
 
   // =====================================

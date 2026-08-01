@@ -121,6 +121,13 @@ def monitoring_status():
 
     return jsonify({
         "monitoring_active": camera.monitoring_active,
+        "calibration_finished": camera.calibration_finished,
+        "remaining_time": camera.remaining_time,
+        "ear": round(camera.ear, 2),
+        "mar": round(camera.mar, 2),
+        "eye_status": camera.eye_status,
+        "closure_time": round(camera.closure_time, 1),
+        "mouth_time": round(camera.mouth_time, 1),
         "blink_count": camera.blink_count,
         "yawn_count": camera.yawn_count,
         "fatigue_score": camera.fatigue_score,

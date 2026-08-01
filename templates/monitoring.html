@@ -42,6 +42,74 @@
       .notification-popup.info {
         background: #1d4ed8;
       }
+
+      /* =====================================
+         Monitoring Layout (video + side panel)
+      ===================================== */
+
+      .monitoring-layout {
+        display: flex;
+        gap: 24px;
+        align-items: flex-start;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .monitoring-layout .camera-box {
+        flex: 1 1 480px;
+        max-width: 640px;
+      }
+
+      .stats-panel {
+        flex: 0 1 280px;
+        background: #1e293b;
+        border-radius: 12px;
+        padding: 20px;
+        font-family: Arial, Helvetica, sans-serif;
+        color: white;
+      }
+
+      .stats-panel .calibration-banner {
+        background: rgba(0, 255, 255, 0.1);
+        border: 1px solid #22d3ee;
+        color: #22d3ee;
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 16px;
+        font-size: 14px;
+      }
+
+      .stat-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 15px;
+      }
+
+      .stat-row:last-child {
+        border-bottom: none;
+      }
+
+      .stat-label {
+        color: #94a3b8;
+      }
+
+      .stat-value {
+        font-weight: bold;
+      }
+
+      .stat-recommendation {
+        margin-top: 16px;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+        text-align: center;
+        font-size: 14px;
+      }
     </style>
   </head>
 
@@ -51,14 +119,85 @@
     <div class="container">
       <h1>Study Fatigue Monitoring</h1>
 
-      <div class="camera-box">
-        <img src="{{ url_for('main.video_feed') }}" alt="Camera Feed" />
-      </div>
+      <div class="monitoring-layout">
+        <div class="camera-box">
+          <img src="{{ url_for('main.video_feed') }}" alt="Camera Feed" />
+        </div>
 
-      <div class="status">
-        <h2>Status</h2>
+        <div class="stats-panel">
+          <div
+            id="calibration-banner"
+            class="calibration-banner"
+            style="display: none"
+          >
+            Calibrating... <span id="calibration-time">5</span>s
+          </div>
 
-        <p id="status-text">Camera Ready...</p>
+          <div class="stat-row">
+            <span class="stat-label">EAR</span>
+            <span id="stat-ear" class="stat-value" style="color: #4ade80"
+              >0.00</span
+            >
+          </div>
+
+          <div class="stat-row">
+            <span class="stat-label">MAR</span>
+            <span id="stat-mar" class="stat-value" style="color: #f472b6"
+              >0.00</span
+            >
+          </div>
+
+          <div class="stat-row">
+            <span class="stat-label">Blinks</span>
+            <span id="stat-blinks" class="stat-value" style="color: #60a5fa"
+              >0</span
+            >
+          </div>
+
+          <div class="stat-row">
+            <span class="stat-label">Yawns</span>
+            <span id="stat-yawns" class="stat-value" style="color: #fbbf24"
+              >0</span
+            >
+          </div>
+
+          <div class="stat-row">
+            <span class="stat-label">Status</span>
+            <span id="stat-status" class="stat-value" style="color: #facc15"
+              >AWAKE</span
+            >
+          </div>
+
+          <div class="stat-row">
+            <span class="stat-label">Eyes Closed</span>
+            <span id="stat-closed" class="stat-value" style="color: #22d3ee"
+              >0.0s</span
+            >
+          </div>
+
+          <div class="stat-row">
+            <span class="stat-label">Mouth Open</span>
+            <span id="stat-mouth" class="stat-value">0.0s</span>
+          </div>
+
+          <div class="stat-row">
+            <span class="stat-label">Fatigue</span>
+            <span id="stat-fatigue" class="stat-value" style="color: #4ade80"
+              >0%</span
+            >
+          </div>
+
+          <div class="stat-row">
+            <span class="stat-label">Level</span>
+            <span id="stat-level" class="stat-value" style="color: #4ade80"
+              >LOW</span
+            >
+          </div>
+
+          <div id="stat-recommendation" class="stat-recommendation">
+            Continue Studying
+          </div>
+        </div>
       </div>
 
       <div

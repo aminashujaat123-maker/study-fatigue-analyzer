@@ -30,6 +30,15 @@ fatigue_score = 0
 fatigue_level = "LOW"
 recommendation = "Continue Studying"
 
+# ===== NEW: live per-frame values for the side stats panel =====
+ear = 0
+mar = 0
+eye_status = "AWAKE"
+closure_time = 0
+mouth_time = 0
+calibration_finished = False
+remaining_time = 0
+
 
 def stop_monitoring_session():
     """
@@ -150,8 +159,11 @@ def generate_frames(user_id):
     global ear_history, mar_history
     global blink_count, yawn_count
     global fatigue_score, fatigue_level, recommendation
+    global ear, mar, eye_status, closure_time, mouth_time
+    global calibration_finished, remaining_time
 
     camera = cv2.VideoCapture(0)
+
     monitoring_active = True
 
     calibration.reset()
@@ -173,6 +185,20 @@ def generate_frames(user_id):
     fatigue_level = "LOW"
 
     recommendation = "Continue Studying"
+
+    ear = 0
+
+    mar = 0
+
+    eye_status = "AWAKE"
+
+    closure_time = 0
+
+    mouth_time = 0
+
+    calibration_finished = False
+
+    remaining_time = 0
 
     while monitoring_active:
 
@@ -355,177 +381,11 @@ def generate_frames(user_id):
 
         # =====================================
         # Display Information
+        # (Removed cv2.putText overlay — these
+        #  values are now shown in the HTML side
+        #  panel via /monitoring/status, keeping
+        #  the video feed clean.)
         # =====================================
-
-        if not calibration_finished:
-
-            cv2.putText(
-                frame,
-                "CALIBRATING...",
-                (20, 40),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                1,
-                (0, 255, 255),
-                2
-            )
-
-            cv2.putText(
-                frame,
-                "Look Straight",
-                (20, 80),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.8,
-                (255, 255, 255),
-                2
-            )
-
-            cv2.putText(
-                frame,
-                "Keep Eyes Open",
-                (20, 115),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.8,
-                (255, 255, 255),
-                2
-            )
-
-            cv2.putText(
-                frame,
-                "Keep Mouth Closed",
-                (20, 150),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.8,
-                (255, 255, 255),
-                2
-            )
-
-            cv2.putText(
-                frame,
-                f"Starting in : {remaining_time}",
-                (20, 200),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                1,
-                (0, 255, 0),
-                2
-            )
-
-        else:
-
-            cv2.putText(
-                frame,
-                f"EAR : {ear:.2f}",
-                (20, 35),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.75,
-                (0, 255, 0),
-                2
-            )
-
-            cv2.putText(
-                frame,
-                f"MAR : {mar:.2f}",
-                (20, 70),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.75,
-                (255, 0, 255),
-                2
-            )
-
-            cv2.putText(
-                frame,
-                f"Blinks : {blink_count}",
-                (20, 105),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.75,
-                (255, 0, 0),
-                2
-            )
-
-            cv2.putText(
-                frame,
-                f"Yawns : {yawn_count}",
-                (20, 140),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.75,
-                (0, 200, 255),
-                2
-            )
-
-            cv2.putText(
-                frame,
-                f"Status : {eye_status}",
-                (20, 175),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.75,
-                (0, 255, 255),
-                2
-            )
-
-            cv2.putText(
-                frame,
-                f"Closed : {closure_time:.1f}s",
-                (20, 210),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.75,
-                (255, 255, 0),
-                2
-            )
-
-            cv2.putText(
-                frame,
-                f"Mouth : {mouth_time:.1f}s",
-                (20, 245),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.75,
-                (255, 255, 255),
-                2
-            )
-
-            # =====================================
-            # Fatigue Score Color
-            # =====================================
-
-            if fatigue_score < 30:
-
-                score_color = (0, 255, 0)
-
-            elif fatigue_score < 60:
-
-                score_color = (0, 255, 255)
-
-            else:
-
-                score_color = (0, 0, 255)
-
-            cv2.putText(
-                frame,
-                f"Fatigue : {fatigue_score}%",
-                (20, 280),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.8,
-                score_color,
-                2
-            )
-
-            cv2.putText(
-                frame,
-                f"Level : {fatigue_level}",
-                (20, 315),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.8,
-                score_color,
-                2
-            )
-
-            cv2.putText(
-                frame,
-                recommendation,
-                (20, 350),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.75,
-                (255, 255, 255),
-                2
-            )
 
         # =====================================
         # Encode Frame
@@ -560,7 +420,7 @@ def generate_frames(user_id):
     calibration.reset()
 
     # =====================================
-    # Release Camera
+    # Release Camera (fresh object every session, safe to release)
     # =====================================
 
     camera.release()
