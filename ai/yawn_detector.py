@@ -87,3 +87,9 @@ class YawnDetector:
             "yawn_detected": yawn_detected
 
         }
+    def reset(self):
+
+        self.yawn_started = False
+        self.start_time = None
+        self.last_yawn_time = 0
+        self.yawn_count = 0

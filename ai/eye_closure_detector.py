@@ -75,3 +75,9 @@ class EyeClosureDetector:
             "status": self.status
 
         }
+    def reset(self):
+
+        self.closed_start = None
+        self.last_closed = None
+        self.closure_duration = 0
+        self.status = "AWAKE"

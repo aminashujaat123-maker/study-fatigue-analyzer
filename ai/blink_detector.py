@@ -62,3 +62,8 @@ class BlinkDetector:
             "blink_detected": blink_detected
 
         }
+    def reset(self):
+
+        self.blink_started = False
+        self.blink_count = 0
+        self.last_blink_time = 0

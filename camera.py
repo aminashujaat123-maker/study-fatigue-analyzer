@@ -14,8 +14,6 @@ from utils.session_manager import SessionManager
 # Camera
 # =====================================
 
-camera = cv2.VideoCapture(0)
-
 
 # =====================================
 # Monitoring Control
@@ -153,9 +151,12 @@ def generate_frames(user_id):
     global blink_count, yawn_count
     global fatigue_score, fatigue_level, recommendation
 
+    camera = cv2.VideoCapture(0)
     monitoring_active = True
 
     calibration.reset()
+
+    fatigue_detector.reset()
 
     session_manager.start(user_id)
 
@@ -563,5 +564,3 @@ def generate_frames(user_id):
     # =====================================
 
     camera.release()
-
-    cv2.destroyAllWindows()

@@ -131,3 +131,8 @@ class FatigueDetector:
             "recommendation": recommendation["recommendation"]
 
         }
+    def reset(self):
+
+        self.blink_detector.reset()
+        self.eye_closure_detector.reset()
+        self.yawn_detector.reset()
