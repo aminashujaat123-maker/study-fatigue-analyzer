@@ -158,6 +158,78 @@ def history():
 
 
 # =====================================
+# Analytics
+# =====================================
+
+@main.route("/analytics")
+@login_required
+def analytics():
+
+    sessions = (
+        MonitoringSession.query
+        .filter_by(user_id=current_user.id)
+        .order_by(MonitoringSession.start_time.asc())
+        .all()
+    )
+
+    labels = []
+    fatigue_scores = []
+    blink_counts = []
+    yawn_counts = []
+
+    for session in sessions:
+
+        local_dt = (
+            session.start_time
+            .replace(tzinfo=timezone.utc)
+            .astimezone()
+        )
+
+        labels.append(local_dt.strftime("%d %b, %I:%M %p"))
+        fatigue_scores.append(session.fatigue_score)
+        blink_counts.append(session.blink_count)
+        yawn_counts.append(session.yawn_count)
+
+    # ==========================
+    # Quick Summary Stats
+    # ==========================
+
+    total_sessions = len(sessions)
+
+    if total_sessions > 0:
+
+        avg_fatigue = round(sum(fatigue_scores) / total_sessions)
+
+        best_session_score = min(fatigue_scores)
+
+        worst_session_score = max(fatigue_scores)
+
+    else:
+
+        avg_fatigue = 0
+        best_session_score = 0
+        worst_session_score = 0
+
+    return render_template(
+
+        "analytics.html",
+
+        has_data=total_sessions > 0,
+
+        labels=labels,
+        fatigue_scores=fatigue_scores,
+        blink_counts=blink_counts,
+        yawn_counts=yawn_counts,
+
+        total_sessions=total_sessions,
+        avg_fatigue=avg_fatigue,
+        best_session_score=best_session_score,
+        worst_session_score=worst_session_score,
+
+    )
+
+
+# =====================================
 # Report
 # =====================================
 

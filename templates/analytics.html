@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analytics | Study Fatigue Analyzer</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/dashboard.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/profile.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/analytics.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/theme.css') }}"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  </head>
+
+  <body>
+    <script>
+      if (localStorage.getItem("theme") === "light") {
+        document.body.classList.add("light-mode");
+      }
+    </script>
+
+    <header class="navbar">
+      <div class="logo">🎓 Study Fatigue Analyzer</div>
+
+      <div style="display: flex; align-items: center">
+        <button id="theme-toggle" class="theme-toggle-btn">🌙 Dark</button>
+
+        <a href="{{ url_for('auth.logout') }}" class="logout-btn"> Logout </a>
+      </div>
+    </header>
+
+    <div class="profile-container">
+      <h1 class="page-title">📈 Analytics &amp; Trends</h1>
+
+      {% if has_data %}
+
+      <!-- ========================================= -->
+      <!-- Summary Stats -->
+      <!-- ========================================= -->
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Total Sessions</h3>
+          <span>{{ total_sessions }}</span>
+        </div>
+
+        <div class="stat-card">
+          <h3>Average Fatigue</h3>
+          <span>{{ avg_fatigue }}%</span>
+        </div>
+
+        <div class="stat-card">
+          <h3>Best Session</h3>
+          <span>{{ best_session_score }}%</span>
+        </div>
+
+        <div class="stat-card">
+          <h3>Highest Fatigue</h3>
+          <span>{{ worst_session_score }}%</span>
+        </div>
+      </div>
+
+      <!-- ========================================= -->
+      <!-- Fatigue Trend Chart -->
+      <!-- ========================================= -->
+
+      <div class="card chart-card">
+        <h2>Fatigue Score Trend</h2>
+        <p class="section-hint">
+          How your fatigue score has changed across sessions.
+        </p>
+        <div class="chart-wrapper">
+          <canvas id="fatigueChart"></canvas>
+        </div>
+      </div>
+
+      <!-- ========================================= -->
+      <!-- Activity Trend Chart -->
+      <!-- ========================================= -->
+
+      <div class="card chart-card">
+        <h2>Blinks &amp; Yawns Trend</h2>
+        <p class="section-hint">
+          Blink and yawn counts across your recent sessions.
+        </p>
+        <div class="chart-wrapper">
+          <canvas id="activityChart"></canvas>
+        </div>
+      </div>
+
+      {% else %}
+
+      <div class="card" style="text-align: center">
+        <h2>No Data Yet</h2>
+        <p>Complete a few monitoring sessions to see your trends here.</p>
+        <a
+          href="{{ url_for('main.monitoring') }}"
+          class="start-btn"
+          style="margin-top: 15px; display: inline-block"
+        >
+          ▶ Start Monitoring
+        </a>
+      </div>
+
+      {% endif %}
+
+      <!-- ========================================= -->
+      <!-- Navigation -->
+      <!-- ========================================= -->
+
+      <div class="menu" style="margin-top: 30px">
+        <a href="{{ url_for('main.dashboard') }}"> 🏠 Dashboard </a>
+
+        <a href="{{ url_for('main.history') }}"> 📜 History </a>
+
+        <a href="{{ url_for('main.report') }}"> 📊 Report </a>
+
+        <a href="{{ url_for('main.profile') }}"> 👤 Profile </a>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+
+    {% if has_data %}
+    <script>
+      const chartLabels = {{ labels | tojson }};
+      const fatigueScores = {{ fatigue_scores | tojson }};
+      const blinkCounts = {{ blink_counts | tojson }};
+      const yawnCounts = {{ yawn_counts | tojson }};
+
+      // Add a "Start" point at 0 so the line always visually rises
+      // from zero up to the actual fatigue score(s).
+      const fatigueLabels = ["Start", ...chartLabels];
+      const fatigueScoresWithStart = [0, ...fatigueScores];
+
+      const gridColor = "rgba(255, 255, 255, 0.08)";
+      const textColor = "#94a3b8";
+
+      new Chart(document.getElementById("fatigueChart"), {
+        type: "line",
+        data: {
+          labels: fatigueLabels,
+          datasets: [{
+            label: "Fatigue Score (%)",
+            data: fatigueScoresWithStart,
+            borderColor: "#38bdf8",
+            backgroundColor: "rgba(56, 189, 248, 0.15)",
+            tension: 0.35,
+            fill: true,
+            pointBackgroundColor: "#38bdf8",
+            pointRadius: fatigueScoresWithStart.map((val, i) => i === 0 ? 0 : 4),
+          }]
+        },
+        options: {
+          responsive: true,
+          animation: {
+            duration: 1200,
+            easing: "easeOutQuart",
+          },
+          plugins: {
+            legend: { labels: { color: textColor } }
+          },
+          scales: {
+            x: { ticks: { color: textColor }, grid: { color: gridColor } },
+            y: { ticks: { color: textColor }, grid: { color: gridColor }, min: 0, max: 100 }
+          }
+        }
+      });
+
+      new Chart(document.getElementById("activityChart"), {
+        type: "bar",
+        data: {
+          labels: chartLabels,
+          datasets: [
+            {
+              label: "Blinks",
+              data: blinkCounts,
+              backgroundColor: "#60a5fa",
+            },
+            {
+              label: "Yawns",
+              data: yawnCounts,
+              backgroundColor: "#fbbf24",
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { labels: { color: textColor } }
+          },
+          scales: {
+            x: { ticks: { color: textColor }, grid: { color: gridColor } },
+            y: { ticks: { color: textColor }, grid: { color: gridColor } }
+          }
+        }
+      });
+    </script>
+    {% endif %}
+  </body>
+</html>
