@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pomodoro Timer | Study Fatigue Analyzer</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/dashboard.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/pomodoro.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/theme.css') }}"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <script>
+      if (localStorage.getItem("theme") === "light") {
+        document.body.classList.add("light-mode");
+      }
+    </script>
+
+    <header class="navbar">
+      <div class="logo">🎓 Study Fatigue Analyzer</div>
+
+      <div style="display: flex; align-items: center">
+        <button id="theme-toggle" class="theme-toggle-btn">🌙 Dark</button>
+
+        <a href="{{ url_for('auth.logout') }}" class="logout-btn"> Logout </a>
+      </div>
+    </header>
+
+    <div class="pomodoro-container">
+      <h1 class="page-title">⏱️ Pomodoro Timer</h1>
+
+      <div class="card pomodoro-card">
+        <div id="pomodoro-mode-label" class="pomodoro-mode">Focus Time</div>
+
+        <div class="pomodoro-ring-wrapper">
+          <svg viewBox="0 0 200 200" class="pomodoro-ring">
+            <circle cx="100" cy="100" r="90" class="pomodoro-ring-bg" />
+            <circle
+              id="pomodoro-ring-progress"
+              cx="100"
+              cy="100"
+              r="90"
+              class="pomodoro-ring-progress"
+            />
+          </svg>
+          <div id="pomodoro-time-display" class="pomodoro-time-display">
+            25:00
+          </div>
+        </div>
+
+        <div class="pomodoro-cycle-count">
+          Completed focus sessions today:
+          <span id="pomodoro-cycle-count">0</span>
+        </div>
+
+        <div class="pomodoro-controls">
+          <button
+            id="pomodoro-start-btn"
+            class="pomodoro-btn pomodoro-btn-primary"
+          >
+            ▶ Start
+          </button>
+          <button
+            id="pomodoro-pause-btn"
+            class="pomodoro-btn"
+            style="display: none"
+          >
+            ⏸ Pause
+          </button>
+          <button
+            id="pomodoro-reset-btn"
+            class="pomodoro-btn pomodoro-btn-outline"
+          >
+            ↺ Reset
+          </button>
+        </div>
+
+        <div class="pomodoro-settings">
+          <div class="pomodoro-setting-item">
+            <label for="pomodoro-focus-minutes">Focus (min)</label>
+            <input
+              type="number"
+              id="pomodoro-focus-minutes"
+              min="1"
+              max="120"
+              value="25"
+            />
+          </div>
+
+          <div class="pomodoro-setting-item">
+            <label for="pomodoro-break-minutes">Break (min)</label>
+            <input
+              type="number"
+              id="pomodoro-break-minutes"
+              min="1"
+              max="60"
+              value="5"
+            />
+          </div>
+        </div>
+
+        <p class="pomodoro-hint">
+          Change the durations above, then hit Reset to apply them.
+        </p>
+      </div>
+
+      <div class="menu" style="margin-top: 30px">
+        <a href="{{ url_for('main.dashboard') }}"> 🏠 Dashboard </a>
+
+        <a href="{{ url_for('main.monitoring') }}"> 🎥 Start Monitoring </a>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/pomodoro.js') }}"></script>
+  </body>
+</html>

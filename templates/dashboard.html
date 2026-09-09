@@ -21,6 +21,11 @@
     />
 
     <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/streak.css') }}"
+    />
+
+    <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
@@ -68,12 +73,48 @@
           <span>{{ latest_duration_text }}</span>
         </div>
       </div>
+
+      <div class="card streak-card">
+        <h2>🔥 Study Streak</h2>
+
+        <div class="streak-numbers">
+          <div class="streak-number-item">
+            <span id="streak-current" class="streak-value">0</span>
+            <span class="streak-caption">Day Streak</span>
+          </div>
+
+          <div class="streak-number-item">
+            <span id="streak-longest" class="streak-value">0</span>
+            <span class="streak-caption">Longest Streak</span>
+          </div>
+        </div>
+
+        <div class="streak-progress-section">
+          <div class="streak-progress-header">
+            <span>Today's Progress</span>
+            <span id="streak-today-progress">0 / 30 min</span>
+          </div>
+
+          <div class="streak-progress-track">
+            <div id="streak-progress-bar" class="streak-progress-fill"></div>
+          </div>
+
+          <p class="streak-hint">
+            Adjust your daily goal in
+            <a href="{{ url_for('main.settings') }}">Settings</a>.
+          </p>
+        </div>
+      </div>
       <div class="menu">
         <a href="{{ url_for('main.history') }}"> 📜 History </a>
 
         <a href="{{ url_for('main.report') }}"> 📊 Reports </a>
 
         <a href="{{ url_for('main.analytics') }}"> 📈 Analytics </a>
+
+        <a href="{{ url_for('main.compare') }}"> ⚖️ Compare </a>
+
+        <a href="{{ url_for('main.pomodoro') }}"> ⏱️ Pomodoro </a>
 
         <a href="{{ url_for('main.profile') }}"> 👤 Profile </a>
 
@@ -107,5 +148,6 @@
     </div>
 
     <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/streak.js') }}"></script>
   </body>
 </html>

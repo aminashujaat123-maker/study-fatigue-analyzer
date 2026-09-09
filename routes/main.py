@@ -230,6 +230,143 @@ def analytics():
 
 
 # =====================================
+# Daily Totals (used for Study Streak)
+# =====================================
+
+@main.route("/api/daily_totals")
+@login_required
+def daily_totals():
+
+    sessions = (
+        MonitoringSession.query
+        .filter_by(user_id=current_user.id)
+        .all()
+    )
+
+    totals = {}
+
+    for session in sessions:
+
+        local_date = (
+            session.start_time
+            .replace(tzinfo=timezone.utc)
+            .astimezone()
+            .date()
+        )
+
+        date_str = local_date.isoformat()
+
+        totals[date_str] = totals.get(date_str, 0) + (session.duration or 0)
+
+    result = [
+        {"date": d, "total_seconds": round(t)}
+        for d, t in totals.items()
+    ]
+
+    return jsonify(result)
+
+
+# =====================================
+# Session Comparison
+# =====================================
+
+@main.route("/compare")
+@login_required
+def compare():
+
+    all_sessions = (
+        MonitoringSession.query
+        .filter_by(user_id=current_user.id)
+        .order_by(MonitoringSession.start_time.desc())
+        .all()
+    )
+
+    session_options = []
+
+    for session in all_sessions:
+
+        local_dt = (
+            session.start_time
+            .replace(tzinfo=timezone.utc)
+            .astimezone()
+        )
+
+        session_options.append({
+            "id": session.id,
+            "label": local_dt.strftime("%d %b %Y, %I:%M %p") + f" (ID {session.id})",
+        })
+
+    session_a_id = request.args.get("session_a", type=int)
+    session_b_id = request.args.get("session_b", type=int)
+
+    session_a = None
+    session_b = None
+
+    if session_a_id:
+        session_a = MonitoringSession.query.filter_by(
+            id=session_a_id, user_id=current_user.id
+        ).first()
+
+    if session_b_id:
+        session_b = MonitoringSession.query.filter_by(
+            id=session_b_id, user_id=current_user.id
+        ).first()
+
+    def format_session(session):
+
+        if not session:
+            return None
+
+        local_dt = (
+            session.start_time
+            .replace(tzinfo=timezone.utc)
+            .astimezone()
+        )
+
+        seconds = int(session.duration or 0)
+        minutes = seconds // 60
+        remaining_seconds = seconds % 60
+
+        return {
+            "id": session.id,
+            "date": local_dt.strftime("%d %b %Y, %I:%M %p"),
+            "duration": f"{minutes}m {remaining_seconds}s",
+            "blink_count": session.blink_count,
+            "yawn_count": session.yawn_count,
+            "avg_ear": round(session.avg_ear or 0, 3),
+            "avg_mar": round(session.avg_mar or 0, 3),
+            "fatigue_score": session.fatigue_score,
+            "fatigue_level": session.fatigue_level,
+            "recommendation": session.recommendation,
+        }
+
+    return render_template(
+
+        "compare.html",
+
+        session_options=session_options,
+
+        session_a_id=session_a_id,
+        session_b_id=session_b_id,
+
+        session_a=format_session(session_a),
+        session_b=format_session(session_b),
+
+    )
+
+
+# =====================================
+# Pomodoro Timer
+# =====================================
+
+@main.route("/pomodoro")
+@login_required
+def pomodoro():
+
+    return render_template("pomodoro.html")
+
+
+# =====================================
 # Report
 # =====================================
 

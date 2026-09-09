@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Compare Sessions | Study Fatigue Analyzer</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/dashboard.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/profile.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/compare.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/theme.css') }}"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <script>
+      if (localStorage.getItem("theme") === "light") {
+        document.body.classList.add("light-mode");
+      }
+    </script>
+
+    <header class="navbar">
+      <div class="logo">🎓 Study Fatigue Analyzer</div>
+
+      <div style="display: flex; align-items: center;">
+        <button id="theme-toggle" class="theme-toggle-btn">🌙 Dark</button>
+
+        <a href="{{ url_for('auth.logout') }}" class="logout-btn"> Logout </a>
+      </div>
+    </header>
+
+    <div class="profile-container">
+
+      <h1 class="page-title">⚖️ Compare Sessions</h1>
+
+      {% if session_options|length < 2 %}
+
+      <div class="card" style="text-align: center;">
+        <h2>Not Enough Data</h2>
+        <p>You need at least 2 completed sessions to compare. Complete another session and come back here.</p>
+        <a href="{{ url_for('main.monitoring') }}" class="start-btn" style="margin-top: 15px; display: inline-block;">
+          ▶ Start Monitoring
+        </a>
+      </div>
+
+      {% else %}
+
+      <!-- ========================================= -->
+      <!-- Selection Form -->
+      <!-- ========================================= -->
+
+      <div class="card">
+
+        <h2>Choose Two Sessions</h2>
+
+        <form method="GET" action="{{ url_for('main.compare') }}" class="compare-form">
+
+          <div class="compare-select-group">
+            <label for="session_a">Session A</label>
+            <select name="session_a" id="session_a">
+              <option value="">-- Select --</option>
+              {% for option in session_options %}
+              <option value="{{ option.id }}" {{ "selected" if session_a_id == option.id else "" }}>{{ option.label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="compare-select-group">
+            <label for="session_b">Session B</label>
+            <select name="session_b" id="session_b">
+              <option value="">-- Select --</option>
+              {% for option in session_options %}
+              <option value="{{ option.id }}" {{ "selected" if session_b_id == option.id else "" }}>{{ option.label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <button type="submit" class="start-btn">Compare</button>
+
+        </form>
+
+      </div>
+
+      <!-- ========================================= -->
+      <!-- Comparison Table -->
+      <!-- ========================================= -->
+
+      {% if session_a and session_b %}
+
+      <div class="card">
+
+        <h2>Comparison Result</h2>
+
+        <div class="compare-table">
+
+          <div class="compare-row compare-header-row">
+            <div class="compare-label"></div>
+            <div class="compare-value">Session A<br><span class="compare-subdate">{{ session_a.date }}</span></div>
+            <div class="compare-value">Session B<br><span class="compare-subdate">{{ session_b.date }}</span></div>
+          </div>
+
+          <div class="compare-row">
+            <div class="compare-label">Duration</div>
+            <div class="compare-value">{{ session_a.duration }}</div>
+            <div class="compare-value">{{ session_b.duration }}</div>
+          </div>
+
+          <div class="compare-row">
+            <div class="compare-label">Blinks</div>
+            <div class="compare-value">{{ session_a.blink_count }}</div>
+            <div class="compare-value">{{ session_b.blink_count }}</div>
+          </div>
+
+          <div class="compare-row">
+            <div class="compare-label">Yawns</div>
+            <div class="compare-value">{{ session_a.yawn_count }}</div>
+            <div class="compare-value">{{ session_b.yawn_count }}</div>
+          </div>
+
+          <div class="compare-row">
+            <div class="compare-label">Average EAR</div>
+            <div class="compare-value">{{ session_a.avg_ear }}</div>
+            <div class="compare-value">{{ session_b.avg_ear }}</div>
+          </div>
+
+          <div class="compare-row">
+            <div class="compare-label">Average MAR</div>
+            <div class="compare-value">{{ session_a.avg_mar }}</div>
+            <div class="compare-value">{{ session_b.avg_mar }}</div>
+          </div>
+
+          <div class="compare-row">
+            <div class="compare-label">Fatigue Score</div>
+            <div class="compare-value {{ 'compare-better' if session_a.fatigue_score < session_b.fatigue_score else ('compare-worse' if session_a.fatigue_score > session_b.fatigue_score else '') }}">{{ session_a.fatigue_score }}%</div>
+            <div class="compare-value {{ 'compare-better' if session_b.fatigue_score < session_a.fatigue_score else ('compare-worse' if session_b.fatigue_score > session_a.fatigue_score else '') }}">{{ session_b.fatigue_score }}%</div>
+          </div>
+
+          <div class="compare-row">
+            <div class="compare-label">Fatigue Level</div>
+            <div class="compare-value">{{ session_a.fatigue_level }}</div>
+            <div class="compare-value">{{ session_b.fatigue_level }}</div>
+          </div>
+
+          <div class="compare-row">
+            <div class="compare-label">Recommendation</div>
+            <div class="compare-value">{{ session_a.recommendation }}</div>
+            <div class="compare-value">{{ session_b.recommendation }}</div>
+          </div>
+
+        </div>
+
+        <p class="compare-note">
+          🟢 Green highlights the session with the lower (better) fatigue score.
+        </p>
+
+      </div>
+
+      {% endif %}
+
+      {% endif %}
+
+      <!-- ========================================= -->
+      <!-- Navigation -->
+      <!-- ========================================= -->
+
+      <div class="menu" style="margin-top: 30px;">
+
+        <a href="{{ url_for('main.dashboard') }}"> 🏠 Dashboard </a>
+
+        <a href="{{ url_for('main.history') }}"> 📜 History </a>
+
+        <a href="{{ url_for('main.analytics') }}"> 📈 Analytics </a>
+
+      </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  </body>
+</html>
