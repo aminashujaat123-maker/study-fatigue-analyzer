@@ -143,6 +143,14 @@
 
     setColor("stat-fatigue", fatigueColor);
     setColor("stat-level", fatigueColor);
+
+    // Pulse the break-game button when fatigue is high
+    if (typeof window.setGameButtonPulse === "function") {
+      var isHigh =
+        data.fatigue_level === "HIGH" || data.fatigue_level === "CRITICAL";
+
+      window.setGameButtonPulse(isHigh);
+    }
   }
 
   function setText(id, value) {
